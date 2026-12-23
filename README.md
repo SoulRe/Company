@@ -18,7 +18,7 @@ Free Cam isn't installed automatically. The script prints its link at the end: h
 
 ## Run it
 
-Open PowerShell (as administrator, to avoid repeated prompts) and run:
+Open PowerShell/Bash Terminal (as administrator, to avoid repeated prompts) and run:
 
 ```powershell
 irm https://raw.githubusercontent.com/SoulRe/Company/main/onboarding-install.ps1 | iex
