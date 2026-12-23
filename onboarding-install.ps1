@@ -13,7 +13,7 @@ function Install-Apps {
         ,@("Discord",         "Discord.Discord",                      "Discord")
         ,@("Slack",           "SlackTechnologies.Slack",              "Slack*")
         ,@("Microsoft Teams", "Microsoft.Teams",                      "Microsoft Teams")
-        ,@("LibreOffice",     "TheDocumentFoundation.LibreOffice",    "LibreOffice*")
+        ,@("Microsoft Office (365)", "Microsoft.Office",              "Microsoft 365 Apps*")
         ,@("VLC",             "VideoLAN.VLC",                         "VLC media player*")
         ,@("WinRAR",          "RARLab.WinRAR",                        "WinRAR*")
         ,@("PdfCraft",        "ArtCraft.PdfCraft",                    "PdfCraft*")
@@ -46,6 +46,9 @@ function Install-Apps {
         }
         $found = $installed -like $match
         if ($id -eq "Microsoft.Teams" -and (Get-AppxPackage MSTeams)) { $found = $true }
+        if ($id -eq "Microsoft.Office") {
+            $found = $installed -match '^Microsoft (365( Apps.*)? - |Office (Standard|Professional|Home|LTSC|365))'
+        }
         if (-not $found) {
             winget list --id $id -e --accept-source-agreements | Out-Null
             $found = $LASTEXITCODE -eq 0

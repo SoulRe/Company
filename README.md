@@ -11,7 +11,7 @@ Scripts that install my usual programs on Windows (PowerShell, using winget) and
 | Discord | Yes | Yes |
 | Slack | Yes | Yes |
 | Microsoft Teams | Yes | Unofficial `teams-for-linux` |
-| LibreOffice | Yes | Yes |
+| Office suite | Microsoft 365 apps (licence needed) | LibreOffice |
 | VLC | Yes | Yes |
 | Archive tool | WinRAR (paid after the trial) | `rar` and `unrar` |
 | PdfCraft | Yes | Manual: https://getartcraft.com/apps/pdfcraft |

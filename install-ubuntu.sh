@@ -25,7 +25,8 @@ archive() {
 }
 tailscale_app() {
     have tailscale && { skip Tailscale; return; }
-    try bash -o pipefail -c 'wget -qO- https://tailscale.com/install.sh | sh'
+    have curl || try sudo apt-get install -y curl
+    try bash -o pipefail -c 'curl -fsSL https://tailscale.com/install.sh | sh'
 }
 rustdesk_app() {
     have rustdesk && { skip RustDesk; return; }
