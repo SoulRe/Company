@@ -37,6 +37,24 @@ Open a terminal and run (it asks for your `sudo` password when needed):
 wget -qO- https://raw.githubusercontent.com/SoulRe/Company/main/install-ubuntu.sh | bash
 ```
 
+## Get device details
+
+Saves the model, CPU, RAM, storage, and serial number / MAC to a text file on the Desktop.
+
+### Windows
+
+```powershell
+irm https://raw.githubusercontent.com/SoulRe/Company/main/specs.ps1 | iex
+```
+
+### Ubuntu
+
+It asks for your `sudo` password to read the RAM and serial number.
+
+```bash
+wget -qO- https://raw.githubusercontent.com/SoulRe/Company/main/specs.sh | bash
+```
+
 ## After installing
 
 - **Tailscale:** sign in from the tray icon on Windows, or run `sudo tailscale up` on Ubuntu.
