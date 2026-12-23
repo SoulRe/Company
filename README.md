@@ -1,6 +1,6 @@
 # App installer
 
-Scripts that install my usual programs on Windows (PowerShell, using winget) and Ubuntu (Bash, using apt and snap). Each script shows a numbered menu so you can choose what to install. Apps that are already installed are skipped.
+Scripts that install my usual programs on Windows (PowerShell, using winget) and Ubuntu (Bash, using vendor packages, apt and snap). Each script shows a numbered menu so you can choose what to install. Apps that are already installed are skipped.
 
 ## What it installs
 
@@ -10,7 +10,7 @@ Scripts that install my usual programs on Windows (PowerShell, using winget) and
 | Mozilla Firefox | Yes | Yes |
 | Discord | Yes | Yes |
 | Slack | Yes | Yes |
-| Microsoft Teams | Yes | Unofficial `teams-for-linux` |
+| Microsoft Teams | Yes | Web version: https://teams.microsoft.com |
 | Office suite | Microsoft 365 apps (licence needed) | LibreOffice |
 | VLC | Yes | Yes |
 | Archive tool | WinRAR (paid after the trial) | `rar` and `unrar` |
