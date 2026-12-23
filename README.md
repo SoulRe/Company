@@ -1,6 +1,6 @@
 # App installer
 
-Scripts that install my usual programs on Windows (PowerShell, using winget) and Ubuntu (Bash, using apt and snap). Apps that are already installed are skipped.
+Scripts that install my usual programs on Windows (PowerShell, using winget) and Ubuntu (Bash, using apt and snap). Each script shows a numbered menu so you can choose what to install. Apps that are already installed are skipped.
 
 ## What it installs
 
@@ -11,6 +11,7 @@ Scripts that install my usual programs on Windows (PowerShell, using winget) and
 | Discord | Yes | Yes |
 | Slack | Yes | Yes |
 | Microsoft Teams | Yes | Unofficial `teams-for-linux` |
+| LibreOffice | Yes | Yes |
 | VLC | Yes | Yes |
 | Archive tool | WinRAR (paid after the trial) | `rar` and `unrar` |
 | PdfCraft | Yes | Manual: https://getartcraft.com/apps/pdfcraft |

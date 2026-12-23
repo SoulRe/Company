@@ -1,63 +1,73 @@
 #!/usr/bin/env bash
-# Personal app installer for Ubuntu (64-bit Intel/AMD).
+# Interactive app installer for Ubuntu (64-bit Intel/AMD).
+
+failed=()
+try() { "$@" </dev/null || failed+=("$*"); }
+
+# True if the app is already there as a command, snap or deb package
+have() {
+    command -v "$1" >/dev/null || snap list "$1" >/dev/null 2>&1 ||
+        dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q 'ok installed'
+}
+skip() { echo "$1 is already installed, skipping."; }
+apt_app() { if have "$1" || have "${2:-$1}"; then skip "$1"; else try sudo apt-get install -y "$1"; fi; }
+snap_app() { if have "$1"; then skip "$1"; else try sudo snap install "$1"; fi; }
+
+chrome() {
+    have google-chrome && { skip "Google Chrome"; return; }
+    try wget -qO /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    try sudo apt-get install -y /tmp/chrome.deb
+}
+archive() {
+    try sudo add-apt-repository -y multiverse
+    apt_app rar
+    apt_app unrar
+}
+tailscale_app() {
+    have tailscale && { skip Tailscale; return; }
+    try bash -o pipefail -c 'wget -qO- https://tailscale.com/install.sh | sh'
+}
+rustdesk_app() {
+    have rustdesk && { skip RustDesk; return; }
+    local url
+    url=$(wget -qO- https://api.github.com/repos/rustdesk/rustdesk/releases/latest |
+        grep -o 'https://[^"]*-x86_64\.deb' | head -n 1)
+    if [ -n "$url" ] && wget -qO /tmp/rustdesk.deb "$url"; then
+        try sudo apt-get install -y /tmp/rustdesk.deb
+    else
+        failed+=("RustDesk download")
+    fi
+}
 
 main() {
-    failed=()
-    try() { echo "==> $*"; "$@" </dev/null || failed+=("$*"); }
+    local names=("Google Chrome" "Mozilla Firefox" "Discord" "Slack" "Teams (unofficial)"
+        "LibreOffice" "VLC" "RAR tools" "OBS Studio" "Tailscale" "RustDesk" "PdfCraft (link only)")
+    local actions=("chrome" "snap_app firefox" "snap_app discord" "snap_app slack" "snap_app teams-for-linux"
+        "apt_app libreoffice" "apt_app vlc" "archive" "apt_app obs-studio obs" "tailscale_app" "rustdesk_app"
+        "echo PdfCraft: https://getartcraft.com/apps/pdfcraft")
+    local i n answer picks
 
-    # True if the app is already there as a command, snap or deb package
-    have() {
-        command -v "$1" >/dev/null || snap list "$1" >/dev/null 2>&1 ||
-            dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q 'ok installed'
-    }
+    for i in "${!names[@]}"; do printf '%3d. %s\n' $((i + 1)) "${names[$i]}"; done
+    # Read from the keyboard, because stdin is the script itself when piped to bash
+    read -rp "Numbers to install (e.g. 1 3 6), 'a' for all, Enter to cancel: " answer </dev/tty
+    [ "$answer" = a ] && answer=$(seq -s ' ' ${#names[@]})
+    read -ra picks <<<"${answer//,/ }"
+    [ ${#picks[@]} -eq 0 ] && { echo "Nothing selected."; return; }
 
     try sudo apt-get update
-    try sudo add-apt-repository -y multiverse
-    for pkg in vlc rar unrar obs-studio; do
-        name=$pkg
-        [ "$pkg" = obs-studio ] && name=obs
-        if have "$pkg" || have "$name"; then
-            echo "$pkg is already installed, skipping."
+    for n in "${picks[@]}"; do
+        if [[ $n =~ ^[1-9][0-9]?$ ]] && ((n <= ${#names[@]})); then
+            ${actions[n - 1]}
         else
-            try sudo apt-get install -y "$pkg"
+            echo "Ignoring '$n'"
         fi
     done
-
-    # Google Chrome, from Google's official package
-    if ! command -v google-chrome >/dev/null; then
-        deb=/tmp/chrome.deb
-        try wget -qO "$deb" https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-        try sudo apt-get install -y "$deb"
-    fi
-
-    # teams-for-linux is an unofficial Teams client
-    for app in firefox discord slack teams-for-linux; do
-        have "$app" || try sudo snap install "$app"
-    done
-
-    # Tailscale, using its official install script
-    if ! command -v tailscale >/dev/null; then
-        try bash -o pipefail -c 'wget -qO- https://tailscale.com/install.sh | sh'
-    fi
-
-    # RustDesk, latest .deb from its GitHub releases
-    if ! command -v rustdesk >/dev/null; then
-        url=$(wget -qO- https://api.github.com/repos/rustdesk/rustdesk/releases/latest |
-            grep -o 'https://[^"]*-x86_64\.deb' | head -n 1)
-        if [ -n "$url" ] && wget -qO /tmp/rustdesk.deb "$url"; then
-            try sudo apt-get install -y /tmp/rustdesk.deb
-        else
-            failed+=("RustDesk download")
-        fi
-    fi
-
-    echo "PdfCraft, install manually: https://getartcraft.com/apps/pdfcraft"
 
     if [ ${#failed[@]} -gt 0 ]; then
         printf 'Failed: %s\n' "${failed[@]}"
         return 1
     fi
-    echo "All done."
+    echo "Done."
 }
 
 main
