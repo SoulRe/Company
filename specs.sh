@@ -22,12 +22,11 @@ done
 dir=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME")
 file="$dir/asset-$serial.txt"
 {
-    echo "بيانات العهدة"
-    echo "Model: $model"
-    echo "CPU/Gen: $cpu"
-    echo "Ram: $ram"
-    echo "SSD/HDD: $disk"
-    echo "Serial Number / Mac: $serial / ${mac^^}"
+    echo "$model"
+    echo "$cpu"
+    echo "$ram"
+    echo "$disk"
+    echo "$serial / ${mac^^}"
 } > "$file"
 echo "Saved to $file"
 xdg-open "$file" >/dev/null 2>&1
