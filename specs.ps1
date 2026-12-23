@@ -6,8 +6,9 @@ $disk = (Get-Disk | Where-Object BusType -ne 'USB' |
     ForEach-Object { "$([math]::Round($_.Size / 1e9))GB $($_.BusType)" }) -join ', '
 $serial = (Get-CimInstance Win32_BIOS).SerialNumber
 $mac = (Get-NetAdapter -Physical | Sort-Object { $_.PhysicalMediaType -ne '802.3' } | Select-Object -First 1).MacAddress
-$file = Join-Path ([Environment]::GetFolderPath('Desktop')) "asset-$serial.txt"
+$file = Join-Path ([Environment]::GetFolderPath('Desktop')) "asset_$env:COMPUTERNAME.txt"
 @(
+    $env:COMPUTERNAME
     "$($cs.Manufacturer) $($cs.Model)"
     $cpu
     "${ram}GB"

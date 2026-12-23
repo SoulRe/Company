@@ -39,7 +39,7 @@ wget -qO- https://raw.githubusercontent.com/SoulRe/Company/main/install-ubuntu.s
 
 ## Get device details
 
-Saves the model, CPU, RAM, storage, and serial number / MAC to a text file on the Desktop.
+Saves the model, CPU, RAM, storage, and serial number / MAC to `asset_HOSTNAME.txt` on the Desktop, with the hostname on the first line.
 
 ### Windows
 

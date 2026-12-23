@@ -20,8 +20,9 @@ for n in /sys/class/net/en* /sys/class/net/eth* /sys/class/net/wl*; do
 done
 
 dir=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME")
-file="$dir/asset-$serial.txt"
+file="$dir/asset_$(hostname).txt"
 {
+    hostname
     echo "$model"
     echo "$cpu"
     echo "$ram"
