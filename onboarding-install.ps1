@@ -10,7 +10,6 @@ function Install-Apps {
     $apps = @(
         ,@("Google Chrome",   "Google.Chrome",                        "Google Chrome*")
         ,@("Mozilla Firefox", "Mozilla.Firefox",                      "Mozilla Firefox*")
-        ,@("Discord",         "Discord.Discord",                      "Discord")
         ,@("Slack",           "SlackTechnologies.Slack",              "Slack*")
         ,@("Microsoft Teams", "Microsoft.Teams",                      "Microsoft Teams")
         ,@("Microsoft Office (365)", "Microsoft.Office",              "Microsoft 365 Apps*")

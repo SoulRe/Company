@@ -8,7 +8,6 @@ Scripts that install my usual programs on Windows (PowerShell, using winget) and
 | --- | --- | --- |
 | Google Chrome | Yes | Yes |
 | Mozilla Firefox | Yes | Yes |
-| Discord | Yes | Yes |
 | Slack | Yes | Yes |
 | Microsoft Teams | Yes | Web version: https://teams.microsoft.com |
 | Office suite | Microsoft 365 apps (licence needed) | LibreOffice |

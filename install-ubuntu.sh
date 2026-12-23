@@ -18,14 +18,6 @@ chrome() {
     try wget -qO /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
     try sudo apt-get install -y /tmp/chrome.deb
 }
-discord_app() {
-    have discord && { skip Discord; return; }
-    if wget -qO /tmp/discord.deb "https://discord.com/api/download?platform=linux&format=deb"; then
-        try sudo apt-get install -y /tmp/discord.deb
-    else
-        failed+=("Discord download")
-    fi
-}
 obs_app() {
     have obs && { skip "OBS Studio"; return; }
     try sudo add-apt-repository -y ppa:obsproject/obs-studio
@@ -55,9 +47,9 @@ rustdesk_app() {
 }
 
 main() {
-    local names=("Google Chrome" "Mozilla Firefox" "Discord" "Slack" "Teams (web link only)"
+    local names=("Google Chrome" "Mozilla Firefox" "Slack" "Teams (web link only)"
         "LibreOffice" "VLC" "RAR tools" "OBS Studio" "Tailscale" "RustDesk" "PdfCraft (link only)")
-    local actions=("chrome" "snap_app firefox" "discord_app" "snap_app slack" "echo Teams: https://teams.microsoft.com"
+    local actions=("chrome" "snap_app firefox" "snap_app slack" "echo Teams: https://teams.microsoft.com"
         "apt_app libreoffice" "apt_app vlc" "archive" "obs_app" "tailscale_app" "rustdesk_app"
         "echo PdfCraft: https://getartcraft.com/apps/pdfcraft")
     local i n answer picks
