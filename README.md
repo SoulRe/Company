@@ -23,6 +23,9 @@ Open PowerShell (as administrator, to avoid repeated prompts) and run:
 ```powershell
 irm https://raw.githubusercontent.com/SoulRe/Company/main/onboarding-install.ps1 | iex
 ```
+```Bash
+wget -qO- https://raw.githubusercontent.com/SoulRe/Company/main/install-ubuntu.sh | bash
+```
 
 ## Requirements
 
