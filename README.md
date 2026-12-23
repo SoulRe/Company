@@ -1,37 +1,52 @@
 # App installer
 
-A PowerShell script that installs my usual programs on a Windows PC using winget. Apps that are already installed are skipped.
+Scripts that install my usual programs on Windows (PowerShell, using winget) and Ubuntu (Bash, using apt and snap). Apps that are already installed are skipped.
 
 ## What it installs
 
-- Google Chrome
-- Mozilla Firefox
-- Discord
-- Slack
-- Microsoft Teams
-- VLC
-- WinRAR (paid after the trial)
-- PdfCraft
-- Bitdefender
-
-Free Cam isn't installed automatically. The script prints its link at the end: https://www.freescreenrecording.com/
+| App | Windows | Ubuntu |
+| --- | --- | --- |
+| Google Chrome | Yes | Yes |
+| Mozilla Firefox | Yes | Yes |
+| Discord | Yes | Yes |
+| Slack | Yes | Yes |
+| Microsoft Teams | Yes | Unofficial `teams-for-linux` |
+| VLC | Yes | Yes |
+| Archive tool | WinRAR (paid after the trial) | `rar` and `unrar` |
+| PdfCraft | Yes | Manual: https://getartcraft.com/apps/pdfcraft |
+| Bitdefender | Yes | No |
+| Screen recorder | Free Cam, manual: https://www.freescreenrecording.com/ | OBS Studio |
+| Tailscale | Yes | Yes |
+| RustDesk | Yes | Yes |
 
 ## Run it
 
-Open PowerShell/Bash Terminal (as administrator, to avoid repeated prompts) and run:
+### Windows
+
+Open PowerShell as administrator (to avoid repeated prompts) and run:
 
 ```powershell
 irm https://raw.githubusercontent.com/SoulRe/Company/main/onboarding-install.ps1 | iex
 ```
-```Bash
+
+### Ubuntu
+
+Open a terminal and run (it asks for your `sudo` password when needed):
+
+```bash
 wget -qO- https://raw.githubusercontent.com/SoulRe/Company/main/install-ubuntu.sh | bash
 ```
 
+## After installing
+
+- **Tailscale:** sign in from the tray icon on Windows, or run `sudo tailscale up` on Ubuntu.
+- **RustDesk:** set a strong, unique password on each machine if you need unattended access.
+
 ## Requirements
 
-- Windows 10 or 11 with winget (App Installer)
+- Windows 10 or 11 with winget (App Installer), or 64-bit Intel/AMD Ubuntu
 - An internet connection
 
 ## Note
 
-This command runs whatever is currently in the script, so read it first. Running it accepts the package and source license agreements on your behalf.
+These commands run whatever is currently in the scripts, so read them first. Running them accepts package license agreements on your behalf.
